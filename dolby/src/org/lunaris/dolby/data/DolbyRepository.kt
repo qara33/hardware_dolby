@@ -389,6 +389,7 @@ class DolbyRepository(private val context: Context) : AutoCloseable {
             DolbyConstants.dlog(TAG, "WARNING: Profile may not have been saved correctly!")
         }
         restoreProfilePreset(effect, profile)
+        applyProfileSettings(effect, profile)
         if (savedEnabled && !shouldBypassDolbyProcessing()) {
             // Some DMS/AIDL effect builds reset dsOn when changing profiles.
             val enabledNow = runCatching { effect.dsOn }.getOrDefault(false)
