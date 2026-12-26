@@ -17,6 +17,7 @@ import android.media.AudioPlaybackConfiguration
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
+import android.os.UserHandle
 import android.util.Log
 import org.lunaris.dolby.DolbyConstants
 import org.lunaris.dolby.data.DeviceStateManager
@@ -298,12 +299,12 @@ class DolbyEffectService : Service() {
 
         fun start(context: Context) {
             val intent = Intent(context, DolbyEffectService::class.java)
-            context.startService(intent)
+            context.startServiceAsUser(intent, UserHandle.CURRENT)
         }
 
         fun stop(context: Context) {
             val intent = Intent(context, DolbyEffectService::class.java)
-            context.stopService(intent)
+            context.stopServiceAsUser(intent, UserHandle.CURRENT)
         }
     }
 }

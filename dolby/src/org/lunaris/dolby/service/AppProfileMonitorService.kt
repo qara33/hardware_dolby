@@ -16,6 +16,7 @@ import android.media.AudioManager
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
+import android.os.UserHandle
 import android.util.Log
 import org.lunaris.dolby.DolbyConstants
 import org.lunaris.dolby.R
@@ -295,14 +296,14 @@ class AppProfileMonitorService : Service() {
             val intent = Intent(context, AppProfileMonitorService::class.java).apply {
                 action = ACTION_START_MONITORING
             }
-            context.startService(intent)
+            context.startServiceAsUser(intent, UserHandle.CURRENT)
         }
 
         fun stopMonitoring(context: Context) {
             val intent = Intent(context, AppProfileMonitorService::class.java).apply {
                 action = ACTION_STOP_MONITORING
             }
-            context.startService(intent)
+            context.startServiceAsUser(intent, UserHandle.CURRENT)
         }
     }
 }
