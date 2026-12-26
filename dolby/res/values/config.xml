@@ -11,4 +11,7 @@
     <!-- Whether volume leveler is supported -->
     <bool name="dolby_volume_leveler_supported">true</bool>
 
+    <!-- Release the global DAP effect while routing media to A2DP -->
+    <bool name="dolby_disable_on_a2dp">false</bool>
+
 </resources>

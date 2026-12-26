@@ -25,6 +25,12 @@ class DolbyTileService : TileService() {
         updateTile()
     }
 
+    override fun onStopListening() {
+        repository?.close()
+        repository = null
+        super.onStopListening()
+    }
+
     override fun onClick() {
         super.onClick()
         val repo = getRepository()
@@ -32,6 +38,8 @@ class DolbyTileService : TileService() {
         repo.setDolbyEnabled(!enabled)
         if (!enabled) {
             DolbyEffectService.start(applicationContext)
+        } else {
+            DolbyEffectService.stop(applicationContext)
         }
         updateTile()
     }
